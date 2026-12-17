@@ -8,9 +8,13 @@ Contoh penggunaan (venv aktif, container MLflow menyala):
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 import warnings
+
+os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
+os.environ.setdefault("MLFLOW_DISABLE_TELEMETRY", "true")
 
 import mlflow
 import mlflow.sklearn
@@ -29,7 +33,7 @@ from src.registry import alias_version, get_client
 warnings.filterwarnings("ignore", message="Hint: Inferred schema contains integer")
 
 # MLflow 3.x menyimpan model sklearn dengan format aman skops; tipe pohon & imputer didaftarkan eksplisit.
-TRUSTED_TYPES = ["sklearn.tree._tree.Tree"]
+TRUSTED_TYPES = ["numpy.dtype", "sklearn.tree._tree.Tree"]
 
 
 def build_pipeline(params: dict, random_state: int) -> Pipeline:

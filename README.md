@@ -109,7 +109,7 @@ ames-house-mlops/
 
 **Windows PowerShell:**
 ```powershell
-git clone <URL_REPO_ANDA> ames-house-mlops
+git clone https://github.com/NuhShh/ames-house-mlops.git ames-house-mlops
 cd ames-house-mlops
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -119,7 +119,7 @@ python -m pip install -r requirements.txt
 
 **macOS / Linux:**
 ```bash
-git clone <URL_REPO_ANDA> ames-house-mlops
+git clone https://github.com/NuhShh/ames-house-mlops.git ames-house-mlops
 cd ames-house-mlops
 python3.11 -m venv .venv
 source .venv/bin/activate

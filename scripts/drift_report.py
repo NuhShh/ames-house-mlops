@@ -81,6 +81,11 @@ def read_current(path: Path) -> pd.DataFrame:
 
 def model_check(cur: pd.DataFrame) -> None:
     """Jika ground truth `sale_price` tersedia, bandingkan MAE champion: test set vs data live."""
+    import os  # noqa: PLC0415
+
+    os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
+    os.environ.setdefault("MLFLOW_DISABLE_TELEMETRY", "true")
+
     import mlflow  # noqa: PLC0415
 
     from src.registry import alias_version, get_client, version_mae  # noqa: PLC0415

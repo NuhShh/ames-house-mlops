@@ -1,0 +1,33 @@
+# Aturan alert Prometheus untuk Ames House Price API.
+# Status dapat dipantau di http://localhost:9090/alerts (inactive / pending / firing).
+groups:
+  - name: ames-house-price
+    rules:
+      - alert: HighErrorRate5xx
+        expr: |
+          (sum(rate(api_requests_total{endpoint="/predict", status=~"5.."}[1m])) or vector(0))
+            / clamp_min(sum(rate(api_requests_total{endpoint="/predict"}[1m])), 1e-9) > 0.05
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "Lebih dari 5% request /predict mengalami error 5xx selama 1 menit"
+
+      - alert: SlowPredictLatencyP95
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(api_request_latency_seconds_bucket{endpoint="/predict"}[5m]))) > 0.5
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "Latency p95 endpoint /predict melebihi 500 ms selama 2 menit"
+
+      - alert: DriftGrLivArea
+        expr: |
+          sum(rate(input_gr_liv_area_sqft_sum[1m])) / sum(rate(input_gr_liv_area_sqft_count[1m])) > 1850
+        for: 30s
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Rata-rata input gr_liv_area > 1850 sqft (training ~1507 sqft): indikasi data drift"

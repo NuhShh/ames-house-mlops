@@ -1,0 +1,18 @@
+# Environment & cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data & hasil run: dibuat ulang lewat scripts/prepare_data.py, tidak masuk Git
+data/*.csv
+logs/*
+!logs/.gitkeep
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Rahasia: JANGAN PERNAH di-commit
+.env

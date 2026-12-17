@@ -1,0 +1,13 @@
+# Jangan ikut masuk image Docker: environment lokal, data mentah, log, rahasia
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/
+logs/
+mlruns/
+mlartifacts/
+docs/
+.env
+.git/
+.ipynb_checkpoints/

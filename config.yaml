@@ -1,0 +1,28 @@
+# config.yaml — pusat konfigurasi pipeline & quality gate (tanpa hardcode di kode).
+# Rahasia (password, token, API key) TIDAK BOLEH disimpan di sini -> gunakan .env / env var.
+
+project:
+  model_name: ames-house-price
+  experiment: ames-house-price-regression
+
+data:
+  path: data/train.csv
+  test_size: 0.2
+  min_rows: 500
+
+# Hyperparameter baseline RandomForestRegressor
+model:
+  n_estimators: 100
+  max_depth: null       # null = tanpa batas kedalaman pohon
+  max_features: 1.0
+  min_samples_leaf: 1
+  random_state: 47      # seed tetap agar split & training dapat direproduksi persis
+
+# Quality gate: model dengan MAE (USD) di atas batas ini DITOLAK masuk registry.
+# Justifikasi: DummyRegressor (rata-rata) menghasilkan MAE ~$57,000;
+# batas $25,000 memaksa model menurunkan error >55% (~15% dari median harga rumah $163k).
+quality_gate:
+  max_mae: 25000
+
+mlflow:
+  tracking_uri: http://localhost:5001   # override lewat env MLFLOW_TRACKING_URI
